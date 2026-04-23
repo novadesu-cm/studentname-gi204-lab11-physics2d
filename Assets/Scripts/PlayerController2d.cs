@@ -5,7 +5,7 @@ public class Player2DController : MonoBehaviour
 {
     public float speed = 5.0f;
     private Rigidbody2D _rb;
-    private float _moveInputValue;
+    private float _moveInputValue; // A=(-1), D=1
 
     void Start()
     {
@@ -16,18 +16,10 @@ public class Player2DController : MonoBehaviour
     {
         if (Keyboard.current != null)
         {
-            _moveInputValue = 0;
-
-            if (Keyboard.current.aKey.isPressed)
-                _moveInputValue = -1;
-
-            if (Keyboard.current.dKey.isPressed)
-                _moveInputValue = 1;
+            _moveInputValue = (Keyboard.current.dKey.isPressed ? 1 : 0)
+                              - (Keyboard.current.aKey.isPressed ? 1 : 0);
         }
-    }
 
-    void FixedUpdate()
-    {
         _rb.linearVelocity = new Vector2(_moveInputValue * speed, _rb.linearVelocity.y);
     }
 }
